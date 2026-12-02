@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070817">
+<title>Our Little Universe — Prottasha</title>
+<style>
+:root{--bg:#070817;--pink:#ffc2df;--lav:#d6c4ff;--text:#fff8ff;--muted:#c9c1df}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#29204c 0,#10112a 42%,#070817 100%);color:var(--text);font-family:Georgia,serif;overflow-x:hidden}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}section{min-height:100svh;padding:82px 20px;display:grid;place-items:center}
+.hero{text-align:center;align-content:center}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--lav);margin-bottom:20px}
+h1{font-size:clamp(2.7rem,8vw,6.4rem);font-weight:400;line-height:1;margin:0}h1 em,h2 em{color:var(--pink);font-weight:400}
+.hero p,.lead{max-width:690px;margin:24px auto;color:var(--muted);font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.85}
+.btn{border:1px solid #dfcfff77;background:linear-gradient(120deg,#8f6fdd55,#e183b555);color:white;padding:13px 22px;border-radius:30px;cursor:pointer;font:14px Arial,sans-serif;letter-spacing:.03em;transition:.2s;margin:6px}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 28px #d9aaff55}
+.panel{width:min(850px,100%);padding:clamp(24px,5vw,50px);border:1px solid #dacaff33;border-radius:25px;background:#14132fbb;backdrop-filter:blur(14px);box-shadow:0 20px 70px #0005;text-align:center}
+h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:400;margin:0 0 15px}
+#galaxy{display:block;width:min(520px,90vw);height:min(520px,90vw);margin:10px auto;cursor:pointer;touch-action:manipulation}
+.hint{color:#a9a2c8;font:11px Arial,sans-serif;letter-spacing:.13em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.memory{border:1px solid #cbbaff44;border-radius:16px;background:#ffffff09;color:white;padding:20px 10px;cursor:pointer;min-height:105px}
+.memory strong{display:block;color:var(--pink);font-weight:400;margin-bottom:8px}.memory small{color:var(--muted);line-height:1.5}
+#memoryText{min-height:65px;line-height:1.8;color:#f3eaff}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.photo{margin:0;position:relative;aspect-ratio:4/5;border:1px solid #d9c4ff66;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#30224d,#16172f);box-shadow:0 12px 32px #0005}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.photo:hover img{transform:scale(1.045)}
+.photo figcaption{position:absolute;inset:auto 0 0;padding:28px 12px 13px;background:linear-gradient(transparent,#080817eF);color:#fff1fa;font:13px Georgia,serif;text-align:left}
+.photo.featured{grid-column:1/-1;aspect-ratio:16/8;max-height:440px;border-color:#ffc2df99;box-shadow:0 0 35px #d88cdb22}
+.photo.featured img{object-position:center 44%}
+.photo.portrait-one img{object-position:center 38%}
+.photo.portrait-two img{object-position:center 35%}
+.photo.call-memory{aspect-ratio:9/16}
+.photo.call-memory img{object-position:center center}
+.envelope{width:min(300px,80vw);height:180px;margin:25px auto;background:linear-gradient(145deg,#bd92db,#7656a8);border-radius:9px;display:grid;place-items:center;position:relative;cursor:pointer;box-shadow:0 18px 45px #0006}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49%,#e4c7f3 50%,transparent 51%),linear-gradient(-35deg,transparent 49%,#d5b4ed 50%,transparent 51%)}
+.flap{position:absolute;top:0;border-left:150px solid transparent;border-right:150px solid transparent;border-top:105px solid #e2c5f0;transform-origin:top;transition:.6s;z-index:2}.envelope.open .flap{transform:rotateX(180deg)}
+.seal{z-index:3;width:42px;height:42px;border-radius:50%;background:#ffd0e5;color:#783d73;display:grid;place-items:center}
+.letter{display:none;text-align:left;white-space:pre-line;line-height:1.9;color:#f2eaff}.letter.show{display:block;animation:fade .8s}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#secret{display:none;margin:25px auto;padding:25px;border:1px solid #ffc2df77;border-radius:18px;background:#ffb8d211;color:#ffe4f0;line-height:1.8;max-width:600px}
+#secret.show{display:block;animation:fade 1s}
+.final{font-size:clamp(1.5rem,4vw,2.5rem);color:var(--pink);font-style:italic;line-height:1.5;margin-top:25px}
+.music{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px auto}
+footer{text-align:center;padding:25px;color:#938cad;font:10px Arial,sans-serif;letter-spacing:.15em}
+@media(max-width:580px){.grid{grid-template-columns:1fr}.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{aspect-ratio:4/5}.photo.featured{grid-column:1/-1;aspect-ratio:4/3}.photo.call-memory{aspect-ratio:3/5}.photo figcaption{font-size:12px;padding:24px 9px 10px}.panel{padding:25px 18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="space"></canvas>
+<main>
+<section class="hero" id="top"><div>
+<div class="eyebrow">A little universe, made just for you</div>
+<h1>Somewhere in infinity,<br><em>there is you.</em></h1>
+<p>Among all the stars, galaxies, and endless possibilities, today I want to celebrate one extraordinary person.</p>
+<button class="btn" onclick="go('cosmos')">Enter your universe ✦</button><div class="music"><button class="btn" id="musicButton" onclick="toggleMusic()">♫ Play our song</button><span class="hint" id="musicStatus">Add your song as assets/our-song.mp3</span></div>
+<div class="hint" style="margin-top:45px">SCROLL TO DISCOVER · MADE WITH LOVE</div>
+</div></section>
+
+<section id="cosmos"><div class="panel">
+<div class="eyebrow">A discovery beyond astronomy</div><h2>A universe named <em>Prottasha</em></h2>
+<p class="lead">Tap the galaxy and follow the little planets. Each one carries a thought for you.</p>
+<canvas id="galaxy" width="700" height="700" aria-label="Interactive galaxy. Tap the planets to reveal messages."></canvas>
+<div id="planetMessage" class="hint">TAP A PLANET TO DISCOVER ITS MESSAGE</div>
+<button class="btn" onclick="go('little-things')">Continue our journey</button>
+</div></section>
+
+<section id="little-things"><div class="panel">
+<div class="eyebrow">A few things I adore</div><h2>Little things, <em>infinite meaning</em></h2>
+<p class="lead">Tap each star. Some feelings deserve to be said out loud.</p>
+<div class="grid">
+<button class="memory" onclick="memory(0)"><strong>✧ Your smile</strong><small>A light I never get tired of seeing</small></button>
+<button class="memory" onclick="memory(1)"><strong>✧ Your voice</strong><small>A familiar sound in a noisy world</small></button>
+<button class="memory" onclick="memory(2)"><strong>✧ Your little ways</strong><small>The details that make you, you</small></button>
+</div>
+<div id="memoryText" aria-live="polite">Choose a star. It has something to tell you.</div>
+<button class="btn" onclick="go('photos')">A few moments together</button>
+</div></section>
+
+<section id="photos"><div class="panel">
+<div class="eyebrow">Our little collection</div><h2>Moments I'd <em>keep forever</em></h2>
+<p class="lead">A few little windows into moments I wish I could keep close forever. Every picture holds a feeling words could never quite capture.</p>
+<div class="photos">
+<figure class="photo featured"><img src="assets/us-together.jpg" alt="A photograph of us together"><figcaption>My favourite kind of memory — us, together. ♥</figcaption></figure>
+<figure class="photo portrait-one"><img src="assets/prottasha-camera.jpg" alt="Prottasha taking a mirror photograph"><figcaption>Your smile, my favourite constellation.</figcaption></figure>
+<figure class="photo portrait-two"><img src="assets/prottasha-smile.jpg" alt="A smiling portrait of Prottasha"><figcaption>One more reason the world feels brighter.</figcaption></figure>
+<figure class="photo call-memory"><img src="assets/video-call-memory.jpg" alt="A video-call memory"><figcaption>Even a little hello can mean so much.</figcaption></figure>
+</div>
+<button class="btn" onclick="go('letter')">Open your letter</button>
+</div></section>
+
+<section id="letter"><div class="panel">
+<div class="eyebrow">A letter from my heart</div><h2>Open when you're <em>ready</em></h2>
+<p class="lead">I couldn't put everything I feel into a gift box. So I put a little of it here.</p>
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open birthday letter" onclick="openLetter()"><div class="flap"></div><div class="seal">♥</div></div>
+<div class="letter" id="letterText">My dearest Prottasha,
+
+Happy Birthday, my love.
+
+I don't know exactly when you became such an important part of my life. Maybe it happened in our conversations, in the little moments that made me smile, or in all the times I found myself thinking about you without even realising it.
+
+I wish you could see yourself through my eyes for just a moment. You would understand how precious your smile is to me, how much your happiness matters, and how special all those little things you do really are.
+
+I know life won't always be perfect. We may have difficult days and moments when understanding each other takes patience. But I hope we keep choosing kindness, honesty, and the effort to understand one another.
+
+Today, I wish you a life full of courage, laughter, beautiful surprises, and dreams that come true. I hope you never forget how capable, wonderful, and deserving of happiness you are.
+
+And if I get to be part of the chapters ahead, I hope I can celebrate your victories, support you through the hard days, and make many more ordinary moments feel special.
+
+The universe is enormous, but somehow my favourite part of it is knowing that you are in it.
+
+Happy Birthday, my beautiful girl.
+
+With all my love,
+Yours. ♥</div>
+<div class="final">“In every universe, I'd still hope to find you.”</div>
+<p class="lead">Happy Birthday, Prottasha. ✦</p>
+<div id="secret">You found the hidden star. Here's my little promise: I will keep finding new reasons to appreciate you, to listen to you, and to celebrate the person you are. ❤️</div>
+<button class="btn" onclick="revealSecret()">Find your final star ✨</button>
+</div></section>
+</main>
+<footer>MADE UNDER THE SAME SKY · FOR PROTTASHA · WITH LOVE</footer>
+<audio id="song" src="assets/our-song.mp3" loop preload="none"></audio>
+<script>
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+async function toggleMusic(){
+ const audio=document.getElementById('song'),btn=document.getElementById('musicButton'),status=document.getElementById('musicStatus');
+ if(audio.paused){
+   try{await audio.play();btn.textContent='Ⅱ Pause our song';status.textContent='A little soundtrack for your moment ♡'}
+   catch(e){status.textContent='Add assets/our-song.mp3 to enable your song.'}
+ }else{audio.pause();btn.textContent='♫ Play our song';status.textContent='Whenever you want to hear it again ♡'}
+}
+const memories=[
+"Your smile can turn an ordinary moment into one I want to remember. I hope life gives you a thousand reasons to smile.",
+"Even on the busiest days, hearing from you can make the world feel a little softer. I hope you always feel heard, valued, and understood.",
+"It's the small details, the expressions, the laughter, the way you see things. I don't need you to be anyone else. I love that you are you."
+];
+function memory(i){document.getElementById('memoryText').textContent=memories[i]}
+function openLetter(){document.getElementById('envelope').classList.add('open');document.getElementById('letterText').classList.add('show');document.getElementById('letterText').scrollIntoView({behavior:'smooth',block:'center'})}
+document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+function revealSecret(){document.getElementById('secret').classList.add('show');document.getElementById('secret').scrollIntoView({behavior:'smooth',block:'center'})}
+
+// Starfield background animation
+const bg=document.getElementById('space'),ctx=bg.getContext('2d');let stars=[];
+function resize(){bg.width=innerWidth*devicePixelRatio;bg.height=innerHeight*devicePixelRatio;bg.style.width=innerWidth+'px';bg.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:150},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.3,a:Math.random(),v:Math.random()*.012+.003}))}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.a+=s.v;if(s.a>1||s.a<.15)s.v*=-1;ctx.globalAlpha=s.a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(animate)}
+addEventListener('resize',resize);resize();animate();
+
+// Interactive 2D orbital galaxy: lightweight and mobile friendly.
+const gc=document.getElementById('galaxy'),g=gc.getContext('2d');let angle=0, planets=[];
+function drawGalaxy(){
+ const w=gc.width,c=w/2;g.clearRect(0,0,w,w);
+ const glow=g.createRadialGradient(c,c,8,c,c,250);glow.addColorStop(0,'#fff0ff');glow.addColorStop(.12,'#e7b8ff');glow.addColorStop(.45,'#9b6be0aa');glow.addColorStop(1,'#37245a00');g.fillStyle=glow;g.beginPath();g.arc(c,c,250,0,Math.PI*2);g.fill();
+ for(let arm=0;arm<3;arm++){g.save();g.translate(c,c);g.rotate(arm*2.1+angle*.12);for(let i=0;i<150;i++){let t=i/150,r=18+t*235,a=t*9;let x=Math.cos(a)*r,y=Math.sin(a)*r*.42;g.globalAlpha=.12+t*.5;g.fillStyle=i%3?'#d9c2ff':'#ffc4e2';g.beginPath();g.arc(x,y,1.2+t*1.4,0,Math.PI*2);g.fill()}g.restore()}
+ g.globalAlpha=1;g.fillStyle='#fff1ff';g.shadowColor='#ffc4ef';g.shadowBlur=30;g.beginPath();g.arc(c,c,31,0,Math.PI*2);g.fill();g.shadowBlur=0;
+ g.fillStyle='#3b245c';g.font='bold 13px Georgia';g.textAlign='center';g.fillText('YOU',c,c+4);
+ planets=[0,1,2].map((n)=>{let a=angle*(n%2?-.6:1)+n*2.1;let r=105+n*57;let x=c+Math.cos(a)*r,y=c+Math.sin(a)*r*.55;g.fillStyle=['#ffd3e7','#cdbbff','#fff0b8'][n];g.shadowColor=g.fillStyle;g.shadowBlur=18;g.beginPath();g.arc(x,y,10,0,Math.PI*2);g.fill();g.shadowBlur=0;return{x,y,r:17,n}});
+ angle+=.006;requestAnimationFrame(drawGalaxy)
+}drawGalaxy();
+gc.addEventListener('click',e=>{let rect=gc.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*gc.width,y=(e.clientY-rect.top)/rect.height*gc.height;let p=planets.find(p=>Math.hypot(p.x-x,p.y-y)<p.r+10);if(p){let msgs=["Your smile is one of my favourite lights in this universe.","I hope every dream you carry finds its way into the stars.","No matter how vast the universe is, I'm glad our paths crossed."];document.getElementById('planetMessage').textContent=msgs[p.n]}});
+</script>
+</body></html>
